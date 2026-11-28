@@ -383,17 +383,7 @@ public class OrbitalStrike {
                                              source -> !(source.method_9228() instanceof class_3222)
                                                 || source.method_75037().hasPermission(class_12099.field_63211)
                                           ))
-                                       .then(
-                                          ((LiteralArgumentBuilder)class_2170.method_9247("rod")
-                                                .then(
-                                                   class_2170.method_9247("vanilla")
-                                                      .executes(ctx -> setGlobalRod((class_2168)ctx.getSource(), RodActivation.VANILLA))
-                                                ))
-                                             .then(
-                                                class_2170.method_9247("unstable")
-                                                   .executes(ctx -> setGlobalRod((class_2168)ctx.getSource(), RodActivation.UNSTABLE))
-                                             )
-                                       ))
+                                       )
                                     .then(
                                        ((LiteralArgumentBuilder)class_2170.method_9247("performanceMode")
                                              .then(class_2170.method_9247("enabled").executes(ctx -> {
@@ -409,50 +399,10 @@ public class OrbitalStrike {
                                              return 1;
                                           }))
                                     ))
-                                 .then(
-                                    ((LiteralArgumentBuilder)class_2170.method_9247("orbitalOwnership")
-                                          .then(class_2170.method_9247("enabled").executes(ctx -> {
-                                             OrbitalConfig.get().orbitalOwnership = true;
-                                             OrbitalConfig.save();
-                                             sendActionBarSuccess((class_2168)ctx.getSource(), "§aOrbital Ownership Enabled");
-                                             return 1;
-                                          })))
-                                       .then(class_2170.method_9247("disabled").executes(ctx -> {
-                                          OrbitalConfig.get().orbitalOwnership = false;
-                                          OrbitalConfig.save();
-                                          sendActionBarSuccess((class_2168)ctx.getSource(), "§eOrbital Ownership Disabled");
-                                          return 1;
-                                       }))
-                                 ))
-                              .then(
-                                 class_2170.method_9247("messages")
-                                    .then(
-                                       ((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("proximity")
-                                                .then(class_2170.method_9247("enabled").executes(ctx -> setProximityMessage((class_2168)ctx.getSource(), true))))
-                                             .then(class_2170.method_9247("disabled").executes(ctx -> setProximityMessage((class_2168)ctx.getSource(), false))))
-                                          .then(
-                                             class_2170.method_9247("range")
-                                                .then(class_2170.method_9244("range", IntegerArgumentType.integer(1, 10000)).executes(ctx -> {
-                                                   int val = IntegerArgumentType.getInteger(ctx, "range");
-                                                   OrbitalConfig.get().proximityRange = val;
-                                                   OrbitalConfig.save();
-                                                   sendActionBarSuccess((class_2168)ctx.getSource(), "§eProximity Message Range set to: " + val);
-                                                   return 1;
-                                                }))
-                                          )
-                                    )
-                              ))
+                                 )
+                              )
                            )
-                        .then(
-                           class_2170.method_9247("pearl")
-                              .then(class_2170.method_9247("disappear").then(class_2170.method_9244("value", BoolArgumentType.bool()).executes(ctx -> {
-                                 boolean val = BoolArgumentType.getBool(ctx, "value");
-                                 OrbitalConfig.get().pearlDisappear = val;
-                                 OrbitalConfig.save();
-                                 sendActionBarSuccess((class_2168)ctx.getSource(), "§ePearl Disappear on Death set to: " + val);
-                                 return 1;
-                              })))
-                        ))
+                        )
                      .then(((LiteralArgumentBuilder)class_2170.method_9247("totemStasis").then(class_2170.method_9247("enabled").executes(ctx -> {
                         OrbitalConfig.get().totemStasis = true;
                         OrbitalConfig.save();
@@ -528,20 +478,7 @@ public class OrbitalStrike {
                         OrbitalConfig config = OrbitalConfig.get();
                         if (target != null) {
                            target.method_7353(class_2561.method_43470("§6--- Global Orbital Configuration ---"), false);
-                           target.method_7353(class_2561.method_43470("§7Rod Activation: §e" + config.rodActivation), false);
-                           target.method_7353(
-                              class_2561.method_43470(
-                                 "§7Proximity Messages: §e"
-                                    + (config.proximityMessages ? "Enabled" : "Disabled")
-                                    + " §7(Range: §f"
-                                    + config.proximityRange
-                                    + "§7)"
-                              ),
-                              false
-                           );
-                           target.method_7353(class_2561.method_43470("§7Pearl Disappear on Death: §e" + config.pearlDisappear), false);
                            target.method_7353(class_2561.method_43470("§7Totem Stasis: §e" + (config.totemStasis ? "Enabled" : "Disabled")), false);
-                           target.method_7353(class_2561.method_43470("§7Orbital Ownership: §e" + (config.orbitalOwnership ? "Enabled" : "Disabled")), false);
                            target.method_7353(class_2561.method_43470("§7Performance Mode: §e" + (config.performanceMode ? "Enabled" : "Disabled")), false);
                         }
 
@@ -1027,12 +964,7 @@ public class OrbitalStrike {
                                                    );
                                                    target.method_7353(
                                                       class_2561.method_43470(
-                                                         "§f[Wolf]   §7Amount: §f"
-                                                            + s.wolfAmount
-                                                            + " §7| Delay: §f"
-                                                            + s.wolfDelay
-                                                            + " §7| Armor: §f"
-                                                            + (s.wolfArmorEnabled ? "On" : "Off")
+                                                         "§f[Wolf]   §7Amount: §f200 §7| Armor: §fOn"
                                                       ),
                                                       false
                                                    );
@@ -1080,15 +1012,6 @@ public class OrbitalStrike {
                                                       false
                                                    );
                                                    target.method_7353(class_2561.method_43470("§d[Stasis] §7Delay: §f" + s.stasisDelay), false);
-                                                   target.method_7353(
-                                                      class_2561.method_43470(
-                                                         "§a[Global] §7Chat Feedback: §f"
-                                                            + (s.chatFeedback ? "On" : "Off")
-                                                            + " §7| Chat Warnings: §f"
-                                                            + (s.chatWarnings ? "On" : "Off")
-                                                      ),
-                                                      false
-                                                   );
                                                    target.method_7353(
                                                       class_2561.method_43470(
                                                          "§3[Names 1] §fStab(§7"
@@ -1279,21 +1202,7 @@ public class OrbitalStrike {
                                                       ))
                                                    .then(
                                                       ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("osc")
-                                                                  .then(
-                                                                     ((LiteralArgumentBuilder)class_2170.method_9247("multi-dimensional")
-                                                                           .then(class_2170.method_9247("enabled").executes(ctx -> {
-                                                                              getSettings((class_2168)ctx.getSource()).oscMultiDimensional = true;
-                                                                              PlayerSettingsManager.save();
-                                                                              sendActionBarSuccess((class_2168)ctx.getSource(), "Multi-Dimensional OSC Enabled");
-                                                                              return 1;
-                                                                           })))
-                                                                        .then(class_2170.method_9247("disabled").executes(ctx -> {
-                                                                           getSettings((class_2168)ctx.getSource()).oscMultiDimensional = false;
-                                                                           PlayerSettingsManager.save();
-                                                                           sendActionBarSuccess((class_2168)ctx.getSource(), "Multi-Dimensional OSC Disabled");
-                                                                           return 1;
-                                                                        }))
-                                                                  ))
+                                                                  )
                                                                .then(
                                                                   ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247(
                                                                                  "stab"
@@ -1531,26 +1440,7 @@ public class OrbitalStrike {
                                                    ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247(
                                                                      "wolf"
                                                                   )
-                                                                  .then(
-                                                                     class_2170.method_9247("amount")
-                                                                        .then(
-                                                                           class_2170.method_9244("amount", IntegerArgumentType.integer(1, 1000))
-                                                                              .executes(
-                                                                                 ctx -> {
-                                                                                    getSettings((class_2168)ctx.getSource()).wolfAmount = IntegerArgumentType.getInteger(
-                                                                                       ctx, "amount"
-                                                                                    );
-                                                                                    PlayerSettingsManager.save();
-                                                                                    sendActionBarSuccess(
-                                                                                       (class_2168)ctx.getSource(),
-                                                                                       "Wolf Cannon amount set to "
-                                                                                          + getSettings((class_2168)ctx.getSource()).wolfAmount
-                                                                                    );
-                                                                                    return 1;
-                                                                                 }
-                                                                              )
-                                                                        )
-                                                                  ))
+                                                                  )
                                                                .then(
                                                                   class_2170.method_9247("durability")
                                                                      .then(class_2170.method_9244("val", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
@@ -1562,160 +1452,9 @@ public class OrbitalStrike {
                                                                         return 1;
                                                                      }))
                                                                ))
-                                                            .then(
-                                                               ((LiteralArgumentBuilder)class_2170.method_9247("armor")
-                                                                     .then(class_2170.method_9247("enabled").executes(ctx -> {
-                                                                        getSettings((class_2168)ctx.getSource()).wolfArmorEnabled = true;
-                                                                        PlayerSettingsManager.save();
-                                                                        sendActionBarSuccess((class_2168)ctx.getSource(), "Wolf Armor Enabled");
-                                                                        return 1;
-                                                                     })))
-                                                                  .then(class_2170.method_9247("disabled").executes(ctx -> {
-                                                                     getSettings((class_2168)ctx.getSource()).wolfArmorEnabled = false;
-                                                                     PlayerSettingsManager.save();
-                                                                     sendActionBarSuccess((class_2168)ctx.getSource(), "Wolf Armor Disabled");
-                                                                     return 1;
-                                                                  }))
-                                                            ))
-                                                         .then(
-                                                            class_2170.method_9247("delay")
-                                                               .then(
-                                                                  class_2170.method_9244("amount", IntegerArgumentType.integer(0, 12000))
-                                                                     .executes(
-                                                                        ctx -> {
-                                                                           getSettings((class_2168)ctx.getSource()).wolfDelay = IntegerArgumentType.getInteger(
-                                                                              ctx, "amount"
-                                                                           );
-                                                                           PlayerSettingsManager.save();
-                                                                           sendActionBarSuccess(
-                                                                              (class_2168)ctx.getSource(),
-                                                                              "Wolf Cannon Delay set to "
-                                                                                 + getSettings((class_2168)ctx.getSource()).wolfDelay
-                                                                                 + " ticks."
-                                                                           );
-                                                                           return 1;
-                                                                        }
-                                                                     )
-                                                               )
-                                                         ))
-                                                      .then(
-                                                         ((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("effects")
-                                                                  .then(
-                                                                     class_2170.method_9247("list")
-                                                                        .executes(
-                                                                           ctx -> {
-                                                                              class_3222 target = getTargetPlayer((class_2168)ctx.getSource());
-                                                                              if (target != null) {
-                                                                                 PlayerSettings s = getSettings(target);
-                                                                                 target.method_7353(class_2561.method_43470("§6--- Wolf Effects ---"), false);
-                                                                                 s.wolfEffects
-                                                                                    .forEach(
-                                                                                       (eff, data) -> {
-                                                                                          String dur = data.duration == -1
-                                                                                             ? "Infinite"
-                                                                                             : data.duration / 20 + "s";
-                                                                                          target.method_7353(
-                                                                                             class_2561.method_43470(
-                                                                                                "§7- §a"
-                                                                                                   + eff
-                                                                                                   + " §f(Amp: "
-                                                                                                   + data.amplifier
-                                                                                                   + ", Dur: "
-                                                                                                   + dur
-                                                                                                   + ", Hide: "
-                                                                                                   + data.hideParticles
-                                                                                                   + ")"
-                                                                                             ),
-                                                                                             false
-                                                                                          );
-                                                                                       }
-                                                                                    );
-                                                                              }
-
-                                                                              return 1;
-                                                                           }
-                                                                        )
-                                                                  ))
-                                                               .then(
-                                                                  class_2170.method_9247("remove")
-                                                                     .then(
-                                                                        class_2170.method_9244("effect", StringArgumentType.word())
-                                                                           .suggests(
-                                                                              (ctx, builder) -> class_2172.method_9265(
-                                                                                 getSettings((class_2168)ctx.getSource()).wolfEffects.keySet(), builder
-                                                                              )
-                                                                           )
-                                                                           .executes(ctx -> {
-                                                                              getSettings((class_2168)ctx.getSource())
-                                                                                 .wolfEffects
-                                                                                 .remove(StringArgumentType.getString(ctx, "effect"));
-                                                                              PlayerSettingsManager.save();
-                                                                              sendActionBarSuccess((class_2168)ctx.getSource(), "Effect removed.");
-                                                                              return 1;
-                                                                           })
-                                                                     )
-                                                               ))
-                                                            .then(
-                                                               class_2170.method_9247("add")
-                                                                  .then(
-                                                                     ((RequiredArgumentBuilder)class_2170.method_9244("effect", StringArgumentType.word())
-                                                                           .suggests(
-                                                                              (ctx, builder) -> class_2172.method_9264(
-                                                                                 class_7923.field_41174.method_10235().stream().map(loc -> loc.method_12832()),
-                                                                                 builder
-                                                                              )
-                                                                           )
-                                                                           .executes(
-                                                                              ctx -> addWolfEffect(
-                                                                                 ctx, StringArgumentType.getString(ctx, "effect"), "600", 0, false
-                                                                              )
-                                                                           ))
-                                                                        .then(
-                                                                           ((RequiredArgumentBuilder)class_2170.method_9244(
-                                                                                    "duration", StringArgumentType.word()
-                                                                                 )
-                                                                                 .suggests(
-                                                                                    (ctx, builder) -> class_2172.method_9253(new String[]{"infinite"}, builder)
-                                                                                 )
-                                                                                 .executes(
-                                                                                    ctx -> addWolfEffect(
-                                                                                       ctx,
-                                                                                       StringArgumentType.getString(ctx, "effect"),
-                                                                                       StringArgumentType.getString(ctx, "duration"),
-                                                                                       0,
-                                                                                       false
-                                                                                    )
-                                                                                 ))
-                                                                              .then(
-                                                                                 ((RequiredArgumentBuilder)class_2170.method_9244(
-                                                                                          "amplifier", IntegerArgumentType.integer(0, 255)
-                                                                                       )
-                                                                                       .executes(
-                                                                                          ctx -> addWolfEffect(
-                                                                                             ctx,
-                                                                                             StringArgumentType.getString(ctx, "effect"),
-                                                                                             StringArgumentType.getString(ctx, "duration"),
-                                                                                             IntegerArgumentType.getInteger(ctx, "amplifier"),
-                                                                                             false
-                                                                                          )
-                                                                                       ))
-                                                                                    .then(
-                                                                                       class_2170.method_9244("hideParticles", BoolArgumentType.bool())
-                                                                                          .executes(
-                                                                                             ctx -> addWolfEffect(
-                                                                                                ctx,
-                                                                                                StringArgumentType.getString(ctx, "effect"),
-                                                                                                StringArgumentType.getString(ctx, "duration"),
-                                                                                                IntegerArgumentType.getInteger(ctx, "amplifier"),
-                                                                                                BoolArgumentType.getBool(ctx, "hideParticles")
-                                                                                             )
-                                                                                          )
-                                                                                    )
-                                                                              )
-                                                                        )
-                                                                  )
                                                             )
-                                                      )
+                                                         )
+                                                      
                                                 ))
                                              .then(
                                                 ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247(
@@ -1940,28 +1679,8 @@ public class OrbitalStrike {
                                              )
                                        )
                                  ))
-                              .then(((LiteralArgumentBuilder)class_2170.method_9247("feedback").then(class_2170.method_9247("enabled").executes(ctx -> {
-                                 getSettings((class_2168)ctx.getSource()).chatFeedback = true;
-                                 PlayerSettingsManager.save();
-                                 sendActionBarSuccess((class_2168)ctx.getSource(), "Chat Feedback Enabled");
-                                 return 1;
-                              }))).then(class_2170.method_9247("disabled").executes(ctx -> {
-                                 getSettings((class_2168)ctx.getSource()).chatFeedback = false;
-                                 PlayerSettingsManager.save();
-                                 sendActionBarSuccess((class_2168)ctx.getSource(), "Chat Feedback Disabled");
-                                 return 1;
-                              }))))
-                           .then(((LiteralArgumentBuilder)class_2170.method_9247("warnings").then(class_2170.method_9247("enabled").executes(ctx -> {
-                              getSettings((class_2168)ctx.getSource()).chatWarnings = true;
-                              PlayerSettingsManager.save();
-                              sendActionBarSuccess((class_2168)ctx.getSource(), "Chat Warnings Enabled");
-                              return 1;
-                           }))).then(class_2170.method_9247("disabled").executes(ctx -> {
-                              getSettings((class_2168)ctx.getSource()).chatWarnings = false;
-                              PlayerSettingsManager.save();
-                              sendActionBarSuccess((class_2168)ctx.getSource(), "Chat Warnings Disabled");
-                              return 1;
-                           }))))
+                              )
+                           )
                         .then(
                            class_2170.method_9247("displayName")
                               .then(
@@ -2014,79 +1733,7 @@ public class OrbitalStrike {
                                     }))
                               )
                         ))
-                     .then(
-                        ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("preset")
-                                    .requires(source -> source.method_9228() instanceof class_3222))
-                                 .then(class_2170.method_9247("save").then(class_2170.method_9244("name", StringArgumentType.word()).executes(ctx -> {
-                                    class_3222 p = ((class_2168)ctx.getSource()).method_9207();
-                                    String name = StringArgumentType.getString(ctx, "name");
-                                    PlayerSettings current = getSettings(p);
-                                    PlayerSettings copy = (PlayerSettings)new Gson().fromJson(new Gson().toJson(current), PlayerSettings.class);
-                                    ((Map)PlayerSettingsManager.presets.computeIfAbsent(p.method_5667(), k -> new HashMap())).put(name, copy);
-                                    PlayerSettingsManager.savePresets();
-                                    sendActionBarSuccess((class_2168)ctx.getSource(), "§aPreset '" + name + "' saved globally.");
-                                    return 1;
-                                 }))))
-                              .then(
-                                 class_2170.method_9247("apply")
-                                    .then(
-                                       class_2170.method_9244("name", StringArgumentType.word())
-                                          .suggests(
-                                             (ctx, builder) -> class_2172.method_9265(
-                                                ((Map)PlayerSettingsManager.presets
-                                                      .getOrDefault(((class_2168)ctx.getSource()).method_9207().method_5667(), new HashMap()))
-                                                   .keySet(),
-                                                builder
-                                             )
-                                          )
-                                          .executes(ctx -> {
-                                             class_3222 p = ((class_2168)ctx.getSource()).method_9207();
-                                             String name = StringArgumentType.getString(ctx, "name");
-                                             Map<String, PlayerSettings> userPresets = (Map<String, PlayerSettings>)PlayerSettingsManager.presets
-                                                .get(p.method_5667());
-                                             if (userPresets != null && userPresets.containsKey(name)) {
-                                                PlayerSettings loaded = (PlayerSettings)userPresets.get(name);
-                                                PlayerSettings copy = (PlayerSettings)new Gson().fromJson(new Gson().toJson(loaded), PlayerSettings.class);
-                                                PlayerSettingsManager.set(p.method_5667(), copy);
-                                                PlayerSettingsManager.save();
-                                                sendActionBarSuccess((class_2168)ctx.getSource(), "§aPreset '" + name + "' applied.");
-                                                return 1;
-                                             } else {
-                                                sendActionBarError((class_2168)ctx.getSource(), "§cPreset not found.");
-                                                return 0;
-                                             }
-                                          })
-                                    )
-                              ))
-                           .then(
-                              class_2170.method_9247("remove")
-                                 .then(
-                                    class_2170.method_9244("name", StringArgumentType.word())
-                                       .suggests(
-                                          (ctx, builder) -> class_2172.method_9265(
-                                             ((Map)PlayerSettingsManager.presets
-                                                   .getOrDefault(((class_2168)ctx.getSource()).method_9207().method_5667(), new HashMap()))
-                                                .keySet(),
-                                             builder
-                                          )
-                                       )
-                                       .executes(ctx -> {
-                                          class_3222 p = ((class_2168)ctx.getSource()).method_9207();
-                                          String name = StringArgumentType.getString(ctx, "name");
-                                          Map<String, PlayerSettings> userPresets = (Map<String, PlayerSettings>)PlayerSettingsManager.presets
-                                             .get(p.method_5667());
-                                          if (userPresets != null && userPresets.remove(name) != null) {
-                                             PlayerSettingsManager.savePresets();
-                                             sendActionBarSuccess((class_2168)ctx.getSource(), "§aPreset '" + name + "' removed.");
-                                             return 1;
-                                          } else {
-                                             sendActionBarError((class_2168)ctx.getSource(), "§cPreset not found.");
-                                             return 0;
-                                          }
-                                       })
-                                 )
-                           )
-                     ))
+                     )
                   .then(class_2170.method_9247("reset").executes(ctx -> {
                      getSettings((class_2168)ctx.getSource()).reset();
                      PlayerSettingsManager.save();
@@ -2189,13 +1836,6 @@ public class OrbitalStrike {
       };
    }
 
-   private static int setProximityMessage(class_2168 source, boolean enabled) {
-      OrbitalConfig.get().proximityMessages = enabled;
-      OrbitalConfig.save();
-      sendActionBarSuccess(source, "§eProximity Message System: " + (enabled ? "ENABLED" : "DISABLED"));
-      return 1;
-   }
-
    private static int giveUnifiedRod(class_2168 source, Collection<class_3222> targets, String type, int amount, boolean isFixed, boolean isInfinite) {
       type = type.toLowerCase();
       if (!List.of("stab", "nuke", "wolf", "stasis", "railgun", "wither", "mafia", "boss").contains(type)) {
@@ -2214,13 +1854,6 @@ public class OrbitalStrike {
       }
 
       return giveOrbitalRod(source, targets, type, displayName, amount, isInfinite);
-   }
-
-   private static int setGlobalRod(class_2168 source, RodActivation mode) {
-      OrbitalConfig.get().rodActivation = mode;
-      OrbitalConfig.save();
-      sendActionBarSuccess(source, "§eGlobal Rod Activation set to: " + mode.name());
-      return 1;
    }
 
    public static void startThornsSession(class_3218 level, List<class_3222> targets, int delay, int interval) {

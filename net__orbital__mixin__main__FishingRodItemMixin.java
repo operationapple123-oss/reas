@@ -290,7 +290,7 @@ public class FishingRodItemMixin {
          class_3218 strikeLevel = level;
          class_1657 targeter = player;
          boolean isRemote = "remote_stab".equals(mode) || "remote_nuke".equals(mode);
-         boolean checkOwner = OrbitalConfig.get().orbitalOwnership || isRemote;
+         boolean checkOwner = isRemote;
          if (checkOwner) {
             String ownerStr = (String)((class_9279)stack.method_58695(class_9334.field_49628, class_9279.field_49302))
                .method_57461()

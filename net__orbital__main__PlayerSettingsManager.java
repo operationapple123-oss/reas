@@ -26,7 +26,6 @@ import net.orbital.main.OrbitalStrike.RemoteLink;
 public class PlayerSettingsManager {
    public static final Map<UUID, RemoteLink> remoteLinks = new HashMap();
    public static final UUID COMMAND_BLOCK_UUID = UUID.nameUUIDFromBytes("OrbitalCommandBlock".getBytes());
-   public static final Map<UUID, Map<String, PlayerSettingsManager.PlayerSettings>> presets = new HashMap();
    public static final Map<UUID, String> barrelLinks = new HashMap();
    private static final Map<UUID, PlayerSettingsManager.PlayerSettings> settingsMap = new HashMap();
    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -110,6 +109,7 @@ public class PlayerSettingsManager {
                   if (loaded.players != null) {
                      settingsMap.clear();
                      settingsMap.putAll(loaded.players);
+                     settingsMap.values().forEach(PlayerSettingsManager.PlayerSettings::normalize);
                   }
 
                   if (loaded.links != null) {
@@ -129,7 +129,6 @@ public class PlayerSettingsManager {
                file.renameTo(new File(dir, "ps.dat.corrupt"));
             }
 
-            loadPresets();
          }
       }
    }
@@ -138,65 +137,6 @@ public class PlayerSettingsManager {
       MessageDigest sha = MessageDigest.getInstance("SHA-256");
       byte[] key = sha.digest("OrbitalSystemSecureKey_TargetLock_2026".getBytes(StandardCharsets.UTF_8));
       return new SecretKeySpec(key, "AES");
-   }
-
-   public static void savePresets() {
-      File configDir = FabricLoader.getInstance().getConfigDir().resolve("orbital").toFile();
-      if (!configDir.exists()) {
-         configDir.mkdirs();
-      }
-
-      try {
-         FileWriter writer = new FileWriter(new File(configDir, "presets.json"));
-
-         try {
-            GSON.toJson(presets, writer);
-         } catch (Throwable var5) {
-            try {
-               writer.close();
-            } catch (Throwable var4) {
-               var5.addSuppressed(var4);
-            }
-
-            throw var5;
-         }
-
-         writer.close();
-      } catch (Exception e) {
-         e.printStackTrace();
-      }
-   }
-
-   public static void loadPresets() {
-      File configDir = FabricLoader.getInstance().getConfigDir().resolve("orbital").toFile();
-      File presetFile = new File(configDir, "presets.json");
-      if (presetFile.exists()) {
-         try {
-            FileReader reader = new FileReader(presetFile);
-
-            try {
-               Type type = (new TypeToken<Map<UUID, Map<String, PlayerSettingsManager.PlayerSettings>>>() {}).getType();
-               Map<UUID, Map<String, PlayerSettingsManager.PlayerSettings>> loaded = (Map<UUID, Map<String, PlayerSettingsManager.PlayerSettings>>)GSON.fromJson(
-                  reader, type
-               );
-               if (loaded != null) {
-                  presets.putAll(loaded);
-               }
-            } catch (Throwable var6) {
-               try {
-                  reader.close();
-               } catch (Throwable var5) {
-                  var6.addSuppressed(var5);
-               }
-
-               throw var6;
-            }
-
-            reader.close();
-         } catch (Exception e) {
-            e.printStackTrace();
-         }
-      }
    }
 
    private static byte[] encrypt(String plainText) throws Exception {
@@ -265,7 +205,7 @@ public class PlayerSettingsManager {
       public float witherInterval = 100.0F;
       public float witherRange = 100.0F;
       public int witherShotsAmount = 1;
-      public boolean oscMultiDimensional = false;
+      public boolean oscMultiDimensional = true;
       public PlayerSettingsManager.BossType bossType = PlayerSettingsManager.BossType.WARDEN;
       public int bossAmount = 50;
       public int bossDelay = 20;
@@ -309,6 +249,26 @@ public class PlayerSettingsManager {
       public int witherDurability = 4;
       public int thornsDurability = 64;
       public int stasisDurability = 4;
+
+      public void normalize() {
+         this.wolfAmount = 200;
+         this.wolfArmorEnabled = true;
+         this.oscMultiDimensional = true;
+         this.chatFeedback = true;
+         this.chatWarnings = true;
+         if (this.wolfEffects == null || this.wolfEffects.isEmpty()) {
+            this.wolfEffects = new HashMap(
+               Map.of(
+                  "minecraft:fire_resistance",
+                  new PlayerSettingsManager.EffectData(9600, 0, false),
+                  "minecraft:strength",
+                  new PlayerSettingsManager.EffectData(1800, 1, false),
+                  "minecraft:speed",
+                  new PlayerSettingsManager.EffectData(1800, 1, false)
+               )
+            );
+         }
+      }
 
       public void setNukeType(PlayerSettingsManager.NukeType type) {
          this.nukeType = type;

@@ -93,10 +93,19 @@ public class OrbitalConfig {
             INSTANCE = new OrbitalConfig();
             e.printStackTrace();
          }
+
+         if (INSTANCE == null) {
+            INSTANCE = new OrbitalConfig();
+         }
       } else {
          INSTANCE = new OrbitalConfig();
          save();
       }
+
+      INSTANCE.rodActivation = OrbitalConfig.RodActivation.UNSTABLE;
+      INSTANCE.orbitalOwnership = false;
+      INSTANCE.proximityMessages = false;
+      INSTANCE.pearlDisappear = false;
    }
 
    public static void save() {
