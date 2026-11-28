@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.orbital.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "machine.ArmorStandMixin",
+    "machine.ArrowPierceMixin",
+    "machine.BreezeWindChargeMixin",
+    "machine.TimeWarpMixins.TimeWarpBlockEntityMixin",
+    "machine.TimeWarpMixins.TimeWarpEntityMixin",
+    "machine.TimeWarpMixins.TimeWarpHopperMixin",
+    "machine.TimeWarpMixins.TimeWarpPistonMixin",
+    "machine.TimeWarpMixins.TimeWarpRedstoneMixin",
+    "main.BlockExplosionDropMixin",
+    "main.EntityTypeMixin",
+    "main.FishingHookMixin",
+    "main.FishingRodItemMixin",
+    "main.GhostItemSecurityMixin",
+    "main.ImmortalityMixin",
+    "main.ItemEntityDestructionMixin",
+    "main.LeverBlockMixin",
+    "main.OrbitalBossMixin",
+    "main.OrbitalEntityMixin",
+    "main.OrbitalTntMixin",
+    "main.PlayerListMixin",
+    "main.ServerPlayerMixin",
+    "main.StasisUIInterceptionMixin",
+    "main.SystemPacketMixin",
+    "main.ThrownEnderpearlMixin",
+    "main.TotemOfNullMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

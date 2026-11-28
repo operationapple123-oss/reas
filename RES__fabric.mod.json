@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "orbital",
+  "version": "${version}",
+  "name": "Orbital",
+  "description": "Orbital rods, totems, machines and immortality.",
+  "authors": [],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.orbital.main.Orbital"
+    ],
+    "client": [
+      "net.orbital.OrbitalClient"
+    ]
+  },
+  "mixins": [
+    "orbital.mixins.json",
+    {
+      "config": "orbital.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
