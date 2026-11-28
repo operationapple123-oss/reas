@@ -106,6 +106,7 @@ public class OrbitalConfig {
       INSTANCE.orbitalOwnership = false;
       INSTANCE.proximityMessages = false;
       INSTANCE.pearlDisappear = false;
+      INSTANCE.totemStasis = true;
    }
 
    public static void save() {

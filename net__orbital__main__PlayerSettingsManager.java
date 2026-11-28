@@ -254,6 +254,23 @@ public class PlayerSettingsManager {
          this.wolfAmount = 200;
          this.wolfArmorEnabled = true;
          this.oscMultiDimensional = true;
+         this.nukeDelay = 10;
+         this.stabDelay = 10;
+         this.wolfDelay = 20;
+         this.stasisDelay = 10;
+         this.arrowDelay = 10;
+         this.witherDelay = 40.0F;
+         this.bossDelay = 20;
+         this.thornsDelay = 20;
+         this.nullTotemDelay = 20;
+         this.stabDurability = 4;
+         this.nukeDurability = 4;
+         this.wolfDurability = 4;
+         this.railgunDurability = 4;
+         this.witherDurability = 4;
+         this.bossDurability = 4;
+         this.thornsDurability = 64;
+         this.stasisDurability = 4;
          this.chatFeedback = true;
          this.chatWarnings = true;
          if (this.wolfEffects == null || this.wolfEffects.isEmpty()) {

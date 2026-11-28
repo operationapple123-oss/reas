@@ -403,17 +403,7 @@ public class OrbitalStrike {
                               )
                            )
                         )
-                     .then(((LiteralArgumentBuilder)class_2170.method_9247("totemStasis").then(class_2170.method_9247("enabled").executes(ctx -> {
-                        OrbitalConfig.get().totemStasis = true;
-                        OrbitalConfig.save();
-                        sendActionBarSuccess((class_2168)ctx.getSource(), "Totem Stasis Glitch Enabled");
-                        return 1;
-                     }))).then(class_2170.method_9247("disabled").executes(ctx -> {
-                        OrbitalConfig.get().totemStasis = false;
-                        OrbitalConfig.save();
-                        sendActionBarSuccess((class_2168)ctx.getSource(), "Totem Stasis Glitch Disabled");
-                        return 1;
-                     }))))
+                     )
                   .then(
                      ((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("immortality")
                               .then(class_2170.method_9247("add").then(class_2170.method_9244("player", class_2186.method_9305()).executes(ctx -> {
@@ -464,28 +454,8 @@ public class OrbitalStrike {
                            return 1;
                         }))
                   ))
-               .then(class_2170.method_9247("reset").executes(ctx -> {
-                  OrbitalConfig.get().reset();
-                  OrbitalConfig.save();
-                  sendActionBarSuccess((class_2168)ctx.getSource(), "§aGlobal Configuration reset to defaults.");
-                  return 1;
-               })))
-            .then(
-               class_2170.method_9247("list")
-                  .executes(
-                     ctx -> {
-                        class_3222 target = getTargetPlayer((class_2168)ctx.getSource());
-                        OrbitalConfig config = OrbitalConfig.get();
-                        if (target != null) {
-                           target.method_7353(class_2561.method_43470("§6--- Global Orbital Configuration ---"), false);
-                           target.method_7353(class_2561.method_43470("§7Totem Stasis: §e" + (config.totemStasis ? "Enabled" : "Disabled")), false);
-                           target.method_7353(class_2561.method_43470("§7Performance Mode: §e" + (config.performanceMode ? "Enabled" : "Disabled")), false);
-                        }
-
-                        return 1;
-                     }
-                  )
-            )
+               )
+            
       );
       dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("j'so+").requires(source -> {
          if (!(source.method_9228() instanceof class_3222 player)) {
@@ -1078,37 +1048,11 @@ public class OrbitalStrike {
                                                             )
                                                             .then(
                                                                class_2170.method_9247("nullTotem")
-                                                                  .then(
-                                                                     class_2170.method_9247("delay")
-                                                                        .then(
-                                                                           class_2170.method_9244("val", IntegerArgumentType.integer(0, 12000))
-                                                                              .executes(ctx -> {
-                                                                                 getSettings((class_2168)ctx.getSource()).nullTotemDelay = IntegerArgumentType.getInteger(
-                                                                                    ctx, "val"
-                                                                                 );
-                                                                                 PlayerSettingsManager.save();
-                                                                                 sendActionBarSuccess((class_2168)ctx.getSource(), "Totem Delay Set");
-                                                                                 return 1;
-                                                                              })
-                                                                        )
-                                                                  )
+                                                                  
                                                             ))
                                                          .then(
                                                             ((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("thorns")
-                                                                     .then(
-                                                                        class_2170.method_9247("delay")
-                                                                           .then(
-                                                                              class_2170.method_9244("val", IntegerArgumentType.integer(0, 12000))
-                                                                                 .executes(ctx -> {
-                                                                                    getSettings((class_2168)ctx.getSource()).thornsDelay = IntegerArgumentType.getInteger(
-                                                                                       ctx, "val"
-                                                                                    );
-                                                                                    PlayerSettingsManager.save();
-                                                                                    sendActionBarSuccess((class_2168)ctx.getSource(), "Thorns Delay Set");
-                                                                                    return 1;
-                                                                                 })
-                                                                           )
-                                                                     ))
+                                                                     )
                                                                   .then(
                                                                      class_2170.method_9247("interval")
                                                                         .then(
@@ -1123,17 +1067,7 @@ public class OrbitalStrike {
                                                                               })
                                                                         )
                                                                   ))
-                                                               .then(
-                                                                  class_2170.method_9247("durability")
-                                                                     .then(class_2170.method_9244("val", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
-                                                                        getSettings((class_2168)ctx.getSource()).thornsDurability = IntegerArgumentType.getInteger(
-                                                                           ctx, "val"
-                                                                        );
-                                                                        PlayerSettingsManager.save();
-                                                                        sendActionBarSuccess((class_2168)ctx.getSource(), "Thorns Durability Set");
-                                                                        return 1;
-                                                                     }))
-                                                               )
+                                                               
                                                          ))
                                                       .then(
                                                          ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247(
@@ -1153,20 +1087,7 @@ public class OrbitalStrike {
                                                                                  })
                                                                            )
                                                                      ))
-                                                                  .then(
-                                                                     class_2170.method_9247("delay")
-                                                                        .then(
-                                                                           class_2170.method_9244("val", IntegerArgumentType.integer(0, 12000))
-                                                                              .executes(ctx -> {
-                                                                                 getSettings((class_2168)ctx.getSource()).bossDelay = IntegerArgumentType.getInteger(
-                                                                                    ctx, "val"
-                                                                                 );
-                                                                                 PlayerSettingsManager.save();
-                                                                                 sendActionBarSuccess((class_2168)ctx.getSource(), "Boss Delay Set");
-                                                                                 return 1;
-                                                                              })
-                                                                        )
-                                                                  ))
+                                                                  )
                                                                .then(
                                                                   ((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("type")
                                                                            .then(class_2170.method_9247("wither").executes(ctx -> {
@@ -1188,17 +1109,7 @@ public class OrbitalStrike {
                                                                         return 1;
                                                                      }))
                                                                ))
-                                                            .then(
-                                                               class_2170.method_9247("durability")
-                                                                  .then(class_2170.method_9244("val", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
-                                                                     getSettings((class_2168)ctx.getSource()).bossDurability = IntegerArgumentType.getInteger(
-                                                                        ctx, "val"
-                                                                     );
-                                                                     PlayerSettingsManager.save();
-                                                                     sendActionBarSuccess((class_2168)ctx.getSource(), "Boss Durability Set");
-                                                                     return 1;
-                                                                  }))
-                                                            )
+                                                            
                                                       ))
                                                    .then(
                                                       ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247("osc")
@@ -1271,41 +1182,8 @@ public class OrbitalStrike {
                                                                                        )
                                                                                  )
                                                                            ))
-                                                                        .then(
-                                                                           class_2170.method_9247("delay")
-                                                                              .then(
-                                                                                 class_2170.method_9244("amount", IntegerArgumentType.integer(0, 12000))
-                                                                                    .executes(
-                                                                                       ctx -> {
-                                                                                          getSettings((class_2168)ctx.getSource()).stabDelay = IntegerArgumentType.getInteger(
-                                                                                             ctx, "amount"
-                                                                                          );
-                                                                                          PlayerSettingsManager.save();
-                                                                                          sendActionBarSuccess(
-                                                                                             (class_2168)ctx.getSource(),
-                                                                                             "Stab Delay set to "
-                                                                                                + getSettings((class_2168)ctx.getSource()).stabDelay
-                                                                                                + " ticks."
-                                                                                          );
-                                                                                          return 1;
-                                                                                       }
-                                                                                    )
-                                                                              )
-                                                                        ))
-                                                                     .then(
-                                                                        class_2170.method_9247("durability")
-                                                                           .then(
-                                                                              class_2170.method_9244("val", IntegerArgumentType.integer(1, 64))
-                                                                                 .executes(ctx -> {
-                                                                                    getSettings((class_2168)ctx.getSource()).stabDurability = IntegerArgumentType.getInteger(
-                                                                                       ctx, "val"
-                                                                                    );
-                                                                                    PlayerSettingsManager.save();
-                                                                                    sendActionBarSuccess((class_2168)ctx.getSource(), "Stab Durability Set");
-                                                                                    return 1;
-                                                                                 })
-                                                                           )
-                                                                     )
+                                                                        )
+                                                                     
                                                                ))
                                                             .then(
                                                                ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)class_2170.method_9247(
@@ -1351,20 +1229,7 @@ public class OrbitalStrike {
                                                                                     return 1;
                                                                                  }))
                                                                            ))
-                                                                        .then(
-                                                                           class_2170.method_9247("durability")
-                                                                              .then(
-                                                                                 class_2170.method_9244("val", IntegerArgumentType.integer(1, 64))
-                                                                                    .executes(ctx -> {
-                                                                                       getSettings((class_2168)ctx.getSource()).nukeDurability = IntegerArgumentType.getInteger(
-                                                                                          ctx, "val"
-                                                                                       );
-                                                                                       PlayerSettingsManager.save();
-                                                                                       sendActionBarSuccess((class_2168)ctx.getSource(), "Nuke Durability Set");
-                                                                                       return 1;
-                                                                                    })
-                                                                              )
-                                                                        ))
+                                                                        )
                                                                      .then(
                                                                         class_2170.method_9247("size")
                                                                            .then(
@@ -1382,27 +1247,7 @@ public class OrbitalStrike {
                                                                                  })
                                                                            )
                                                                      ))
-                                                                  .then(
-                                                                     class_2170.method_9247("delay")
-                                                                        .then(
-                                                                           class_2170.method_9244("amount", IntegerArgumentType.integer(0, 12000))
-                                                                              .executes(
-                                                                                 ctx -> {
-                                                                                    getSettings((class_2168)ctx.getSource()).nukeDelay = IntegerArgumentType.getInteger(
-                                                                                       ctx, "amount"
-                                                                                    );
-                                                                                    PlayerSettingsManager.save();
-                                                                                    sendActionBarSuccess(
-                                                                                       (class_2168)ctx.getSource(),
-                                                                                       "Nuke Delay set to "
-                                                                                          + getSettings((class_2168)ctx.getSource()).nukeDelay
-                                                                                          + " ticks."
-                                                                                    );
-                                                                                    return 1;
-                                                                                 }
-                                                                              )
-                                                                        )
-                                                                  )
+                                                                  
                                                             ))
                                                          .then(
                                                             ((LiteralArgumentBuilder)class_2170.method_9247("explosion")
@@ -1441,17 +1286,7 @@ public class OrbitalStrike {
                                                                      "wolf"
                                                                   )
                                                                   )
-                                                               .then(
-                                                                  class_2170.method_9247("durability")
-                                                                     .then(class_2170.method_9244("val", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
-                                                                        getSettings((class_2168)ctx.getSource()).wolfDurability = IntegerArgumentType.getInteger(
-                                                                           ctx, "val"
-                                                                        );
-                                                                        PlayerSettingsManager.save();
-                                                                        sendActionBarSuccess((class_2168)ctx.getSource(), "Wolf Durability Set");
-                                                                        return 1;
-                                                                     }))
-                                                               ))
+                                                               )
                                                             )
                                                          )
                                                       
@@ -1480,38 +1315,8 @@ public class OrbitalStrike {
                                                                            )
                                                                      )
                                                                ))
-                                                            .then(
-                                                               class_2170.method_9247("durability")
-                                                                  .then(class_2170.method_9244("val", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
-                                                                     getSettings((class_2168)ctx.getSource()).railgunDurability = IntegerArgumentType.getInteger(
-                                                                        ctx, "val"
-                                                                     );
-                                                                     PlayerSettingsManager.save();
-                                                                     sendActionBarSuccess((class_2168)ctx.getSource(), "Railgun Durability Set");
-                                                                     return 1;
-                                                                  }))
-                                                            ))
-                                                         .then(
-                                                            class_2170.method_9247("delay")
-                                                               .then(
-                                                                  class_2170.method_9244("amount", IntegerArgumentType.integer(0, 12000))
-                                                                     .executes(
-                                                                        ctx -> {
-                                                                           getSettings((class_2168)ctx.getSource()).arrowDelay = IntegerArgumentType.getInteger(
-                                                                              ctx, "amount"
-                                                                           );
-                                                                           PlayerSettingsManager.save();
-                                                                           sendActionBarSuccess(
-                                                                              (class_2168)ctx.getSource(),
-                                                                              "Arrow Cannon Delay set to "
-                                                                                 + getSettings((class_2168)ctx.getSource()).arrowDelay
-                                                                                 + " ticks."
-                                                                           );
-                                                                           return 1;
-                                                                        }
-                                                                     )
-                                                               )
-                                                         ))
+                                                            )
+                                                         )
                                                       .then(
                                                          class_2170.method_9247("accuracy")
                                                             .then(
@@ -1576,33 +1381,8 @@ public class OrbitalStrike {
                                                                            )
                                                                      )
                                                                ))
-                                                            .then(
-                                                               class_2170.method_9247("durability")
-                                                                  .then(class_2170.method_9244("val", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
-                                                                     getSettings((class_2168)ctx.getSource()).witherDurability = IntegerArgumentType.getInteger(
-                                                                        ctx, "val"
-                                                                     );
-                                                                     PlayerSettingsManager.save();
-                                                                     sendActionBarSuccess((class_2168)ctx.getSource(), "Wither Durability Set");
-                                                                     return 1;
-                                                                  }))
-                                                            ))
-                                                         .then(
-                                                            class_2170.method_9247("delay")
-                                                               .then(
-                                                                  class_2170.method_9244("val", FloatArgumentType.floatArg(0.0F, 12000.0F)).executes(ctx -> {
-                                                                     getSettings((class_2168)ctx.getSource()).witherDelay = FloatArgumentType.getFloat(
-                                                                        ctx, "val"
-                                                                     );
-                                                                     PlayerSettingsManager.save();
-                                                                     sendActionBarSuccess(
-                                                                        (class_2168)ctx.getSource(),
-                                                                        "Wither Delay Set to " + getSettings((class_2168)ctx.getSource()).witherDelay
-                                                                     );
-                                                                     return 1;
-                                                                  })
-                                                               )
-                                                         ))
+                                                            )
+                                                         )
                                                       .then(
                                                          class_2170.method_9247("interval")
                                                             .then(
@@ -1649,34 +1429,8 @@ public class OrbitalStrike {
                                           ))
                                        .then(
                                           ((LiteralArgumentBuilder)class_2170.method_9247("stasis")
-                                                .then(
-                                                   class_2170.method_9247("delay")
-                                                      .then(
-                                                         class_2170.method_9244("amount", IntegerArgumentType.integer(0, 12000))
-                                                            .executes(
-                                                               ctx -> {
-                                                                  getSettings((class_2168)ctx.getSource()).stasisDelay = IntegerArgumentType.getInteger(
-                                                                     ctx, "amount"
-                                                                  );
-                                                                  PlayerSettingsManager.save();
-                                                                  sendActionBarSuccess(
-                                                                     (class_2168)ctx.getSource(),
-                                                                     "Stasis Delay set to " + getSettings((class_2168)ctx.getSource()).stasisDelay + " ticks."
-                                                                  );
-                                                                  return 1;
-                                                               }
-                                                            )
-                                                      )
-                                                ))
-                                             .then(
-                                                class_2170.method_9247("durability")
-                                                   .then(class_2170.method_9244("val", IntegerArgumentType.integer(1, 64)).executes(ctx -> {
-                                                      getSettings((class_2168)ctx.getSource()).stasisDurability = IntegerArgumentType.getInteger(ctx, "val");
-                                                      PlayerSettingsManager.save();
-                                                      sendActionBarSuccess((class_2168)ctx.getSource(), "Stasis Durability Set");
-                                                      return 1;
-                                                   }))
-                                             )
+                                                )
+                                             
                                        )
                                  ))
                               )
